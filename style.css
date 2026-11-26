@@ -1,0 +1,389 @@
+/* =========================================
+   1. Custom properties (Winc-eis 6)
+   ========================================= */
+:root {
+  /* Text + UI colors (style-guide.md) */
+  --color-pink: hsl(322, 100%, 66%);
+  --color-pink-light: hsl(321, 100%, 78%);
+  --color-red-light: hsl(0, 100%, 63%);
+  --color-text: hsl(192, 100%, 9%);
+  --color-text-muted: hsl(192, 10%, 45%);
+  --color-text-light: hsl(0, 0%, 100%);
+  --color-bg-pale: hsl(207, 100%, 98%);
+
+  /* Font families */
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* Font sizes (mobile) — grow in the media queries */
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-h2: 1.25rem;
+  --fs-h1: 1.5rem;
+  --fs-stat: 2.75rem;
+}
+
+/* =========================================
+   2. Basis (mobile first: geen media query)
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.container {
+  width: min(100% - 3rem, 1200px);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.btn--primary {
+  padding: 0.9rem 3rem;
+  border: none;
+  background-color: var(--color-pink);
+  color: var(--color-text-light);
+  box-shadow: 0 4px 12px hsla(322, 100%, 66%, 0.4);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-pink-light);
+}
+
+.btn--outline {
+  padding: 0.3rem 1.5rem;
+  border: 1px solid var(--color-pink);
+  color: var(--color-pink);
+  font-weight: 400;
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  border-color: var(--color-pink-light);
+  color: var(--color-pink-light);
+}
+
+/* =========================================
+   3. Header — Flexbox (Winc-eis 3)
+   ========================================= */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
+.logo {
+  width: 100px;
+}
+
+/* =========================================
+   4. Hero + stats
+   ========================================= */
+.hero {
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.hero p {
+  color: var(--color-text-muted);
+}
+
+.hero .btn {
+  margin-top: 1rem;
+}
+
+.hero__img {
+  margin: 4rem auto 0;
+}
+
+/* Stats — CSS Grid (Winc-eis 5): mobiel 1 kolom */
+.stats {
+  display: grid;
+  gap: 3rem;
+  text-align: center;
+  padding-bottom: 4rem;
+}
+
+.stat img {
+  margin: 0 auto;
+}
+
+.stat p {
+  margin: 0;
+}
+
+.stat__number {
+  font-family: var(--font-heading);
+  font-size: var(--fs-stat);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.stat__label {
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   5. Feature-blokken
+   ========================================= */
+.feature__inner {
+  display: grid;
+  gap: 3rem;
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.feature p {
+  color: var(--color-text-muted);
+}
+
+.feature img {
+  margin-inline: auto;
+}
+
+.feature--pale {
+  background-color: var(--color-bg-pale);
+}
+
+/* Golvende randen boven/onder de lichtblauwe secties */
+.feature--pale::before,
+.feature--pale::after {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 375 / 112;
+  background-size: 100% 100%;
+  background-color: var(--color-text-light);
+}
+
+.feature--curve-1::before {
+  background-image: url("./images/bg-section-top-mobile-1.svg");
+}
+
+.feature--curve-1::after {
+  background-image: url("./images/bg-section-bottom-mobile-1.svg");
+}
+
+.feature--curve-2::before {
+  background-image: url("./images/bg-section-top-mobile-2.svg");
+}
+
+.feature--curve-2::after {
+  background-image: url("./images/bg-section-bottom-mobile-2.svg");
+}
+
+/* =========================================
+   6. CTA + footer
+   ========================================= */
+.cta {
+  text-align: center;
+  padding-block: 4rem 6rem;
+}
+
+.site-footer {
+  background-color: var(--color-text);
+  color: var(--color-text-light);
+  font-size: var(--fs-small);
+}
+
+.site-footer::before {
+  content: "";
+  display: block;
+  aspect-ratio: 375 / 77;
+  background: var(--color-text-light) url("./images/bg-footer-top-mobile.svg") center / 100% 100%;
+}
+
+/* Footer — CSS Grid: mobiel 1 kolom */
+.footer__inner {
+  display: grid;
+  gap: 3rem;
+  padding-block: 2rem 3rem;
+}
+
+.logo--white {
+  width: 150px;
+  margin-bottom: 1.5rem;
+  filter: brightness(0) invert(1);
+}
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer__newsletter h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  text-transform: uppercase;
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.newsletter input {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.newsletter .btn {
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.attribution {
+  text-align: center;
+  font-size: 11px;
+  padding-bottom: 1rem;
+  margin: 0;
+}
+
+.attribution a {
+  color: var(--color-pink-light);
+}
+
+/* =========================================
+   7. Tablet (≥ 768px)
+   ========================================= */
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 2rem;
+    --fs-h2: 1.75rem;
+    --fs-stat: 4rem;
+  }
+
+  .hero p {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  /* 2 kolommen (Winc-eis 4) */
+  .stats,
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .newsletter {
+    flex-direction: row;
+  }
+
+  .newsletter input {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   8. Desktop (≥ 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+  :root {
+    --fs-h1: 2.5rem;
+    --fs-stat: 5rem;
+  }
+
+  .logo {
+    width: 200px;
+  }
+
+  /* Feature-blokken: tekst + afbeelding naast elkaar */
+  .feature__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Afbeelding links bij het middelste blok */
+  .feature--reverse .feature__text {
+    order: 2;
+  }
+
+  .feature--pale::before,
+  .feature--pale::after {
+    aspect-ratio: 1440 / 165;
+  }
+
+  .feature--curve-1::before {
+    background-image: url("./images/bg-section-top-desktop-1.svg");
+  }
+
+  .feature--curve-1::after {
+    background-image: url("./images/bg-section-bottom-desktop-1.svg");
+  }
+
+  .feature--curve-2::before {
+    background-image: url("./images/bg-section-top-desktop-2.svg");
+  }
+
+  .feature--curve-2::after {
+    background-image: url("./images/bg-section-bottom-desktop-2.svg");
+  }
+
+  .site-footer::before {
+    aspect-ratio: 1440 / 158;
+    background-image: url("./images/bg-footer-top-desktop.svg");
+  }
+}
