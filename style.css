@@ -3,6 +3,9 @@
   /* Colors */
   --color-pink: hsl(322, 100%, 66%);
   --color-pink-light: hsl(321, 100%, 78%);
+  /* Darker pink for buttons, so the text has enough contrast (WCAG AA) */
+  --color-pink-dark: hsl(322, 100%, 42%);
+  --color-pink-darker: hsl(322, 100%, 34%);
   --color-red-light: hsl(0, 100%, 63%);
   --color-text: hsl(192, 100%, 9%);
   --color-text-muted: hsl(192, 10%, 45%);
@@ -86,27 +89,27 @@ p {
 .btn--primary {
   padding: 0.9rem 3rem;
   border: none;
-  background-color: var(--color-pink);
+  background-color: var(--color-pink-dark);
   color: var(--color-text-light);
   box-shadow: 0 4px 12px hsla(322, 100%, 66%, 0.4);
 }
 
 .btn--primary:hover,
 .btn--primary:focus-visible {
-  background-color: var(--color-pink-light);
+  background-color: var(--color-pink-darker);
 }
 
 .btn--outline {
   padding: 0.3rem 1.5rem;
-  border: 1px solid var(--color-pink);
-  color: var(--color-pink);
+  border: 1px solid var(--color-pink-dark);
+  color: var(--color-pink-dark);
   font-weight: 400;
 }
 
 .btn--outline:hover,
 .btn--outline:focus-visible {
-  border-color: var(--color-pink-light);
-  color: var(--color-pink-light);
+  background-color: var(--color-pink-dark);
+  color: var(--color-text-light);
 }
 
 /* Header */
