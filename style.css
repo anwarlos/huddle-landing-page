@@ -1,8 +1,6 @@
-/* =========================================
-   1. Custom properties (Winc-eis 6)
-   ========================================= */
+/* Custom properties */
 :root {
-  /* Text + UI colors (style-guide.md) */
+  /* Colors */
   --color-pink: hsl(322, 100%, 66%);
   --color-pink-light: hsl(321, 100%, 78%);
   --color-red-light: hsl(0, 100%, 63%);
@@ -15,7 +13,7 @@
   --font-heading: "Poppins", sans-serif;
   --font-body: "Open Sans", sans-serif;
 
-  /* Font sizes (mobile) — grow in the media queries */
+  /* Font sizes (mobile) */
   --fs-small: 0.875rem;
   --fs-body: 1rem;
   --fs-h2: 1.25rem;
@@ -23,9 +21,7 @@
   --fs-stat: 2.75rem;
 }
 
-/* =========================================
-   2. Basis (mobile first: geen media query)
-   ========================================= */
+/* Base styles (mobile first) */
 *,
 *::before,
 *::after {
@@ -113,9 +109,7 @@ p {
   color: var(--color-pink-light);
 }
 
-/* =========================================
-   3. Header — Flexbox (Winc-eis 3)
-   ========================================= */
+/* Header */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -127,9 +121,7 @@ p {
   width: 100px;
 }
 
-/* =========================================
-   4. Hero + stats
-   ========================================= */
+/* Hero and stats */
 .hero {
   text-align: center;
   padding-block: 3rem;
@@ -147,7 +139,7 @@ p {
   margin: 4rem auto 0;
 }
 
-/* Stats — CSS Grid (Winc-eis 5): mobiel 1 kolom */
+/* Stats: one column on mobile */
 .stats {
   display: grid;
   gap: 3rem;
@@ -174,9 +166,7 @@ p {
   color: var(--color-text-muted);
 }
 
-/* =========================================
-   5. Feature-blokken
-   ========================================= */
+/* Features */
 .feature__inner {
   display: grid;
   gap: 3rem;
@@ -196,7 +186,7 @@ p {
   background-color: var(--color-bg-pale);
 }
 
-/* Golvende randen boven/onder de lichtblauwe secties */
+/* Curved edges of the light blue sections */
 .feature--pale::before,
 .feature--pale::after {
   content: "";
@@ -223,9 +213,7 @@ p {
   background-image: url("./images/bg-section-bottom-mobile-2.svg");
 }
 
-/* =========================================
-   6. CTA + footer
-   ========================================= */
+/* CTA and footer */
 .cta {
   text-align: center;
   padding-block: 4rem 6rem;
@@ -244,7 +232,7 @@ p {
   background: var(--color-text-light) url("./images/bg-footer-top-mobile.svg") center / 100% 100%;
 }
 
-/* Footer — CSS Grid: mobiel 1 kolom */
+/* Footer: one column on mobile */
 .footer__inner {
   display: grid;
   gap: 3rem;
@@ -306,9 +294,7 @@ p {
   color: var(--color-pink-light);
 }
 
-/* =========================================
-   7. Tablet (≥ 768px)
-   ========================================= */
+/* Tablet (768px and up) */
 @media (min-width: 768px) {
   :root {
     --fs-h1: 2rem;
@@ -321,7 +307,7 @@ p {
     margin-inline: auto;
   }
 
-  /* 2 kolommen (Winc-eis 4) */
+  /* Two columns */
   .stats,
   .footer__inner {
     grid-template-columns: 1fr 1fr;
@@ -336,9 +322,7 @@ p {
   }
 }
 
-/* =========================================
-   8. Desktop (≥ 1024px)
-   ========================================= */
+/* Desktop (1024px and up) */
 @media (min-width: 1024px) {
   :root {
     --fs-h1: 2.5rem;
@@ -349,14 +333,14 @@ p {
     width: 200px;
   }
 
-  /* Feature-blokken: tekst + afbeelding naast elkaar */
+  /* Text and image side by side */
   .feature__inner {
     grid-template-columns: 1fr 1fr;
     align-items: center;
     text-align: left;
   }
 
-  /* Afbeelding links bij het middelste blok */
+  /* Image on the left in the middle block */
   .feature--reverse .feature__text {
     order: 2;
   }
